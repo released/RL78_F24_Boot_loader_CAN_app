@@ -114,12 +114,18 @@ CRC and version ordering are not cryptographic authentication.
 
 ## Build and artifacts
 
+Open this project's `.mtpj` in CS+ with CC-RL and select **Build / Rebuild**. Existing project build hooks run automatically.
+
+<details><summary>Optional command-line build</summary>
+
 Use Windows PowerShell 5.1/.NET and CS+/CC-RL, without Python or SRecord.
 From this App directory:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 - For an initial combined installation, build Boot first and then App. Transfer, Boot and App each build independently; optional `build.ps1` builds the selected project only.
 - An App-only release does not rebuild Boot. MTPJ pre/post-build hooks run local `tools/prepare_projects.ps1` and `tools/package_images.ps1`.
@@ -230,3 +236,10 @@ Retain the `custom_func.c` callbacks and the selected startup adapter after code
 - Diagnostic UART0 uses115200,8-N-1. Terminal TX connects to device UART0 RX with a common ground.
 - Sending `z` or `Z` requests a normal MCU reset from the foreground loop.
 - App restart follows the existing Boot/App validation flow. Tool Enter Boot remains the separate update-mode operation.
+
+## Role and startup flow
+
+- Role: App.
+- [F24 / CAN Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-f24-can).
+- Transfer uses its own programmer HEX and has no Flash-update path.
+- Boot and App must retain matching image and IRQ contracts.
