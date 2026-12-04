@@ -1,5 +1,7 @@
 # RL78/F24 CAN boot-loader application
 
+[繁體中文](README.zh-TW.md) | [English](README.md)
+
 Boot-aware application for RL78/F24 R7F124FPJ5xFB, paired with
 `..\RL78_F24_Boot_loader_CAN`. The image starts at `0x2000` and expects Boot
 handoff, rather than standalone reset installation.
@@ -15,11 +17,9 @@ and the [porting guide (zh-TW)](https://released.github.io/slide_boot_loader_for
 - [Matching Boot project](https://github.com/released/RL78_F24_Boot_loader_CAN).
 - [This App project](https://github.com/released/RL78_F24_Boot_loader_CAN_app).
 
-Keep the exact repository names under the same parent; remove `-main` after
-ZIP extraction. App uses its own SC output and the Boot board sources,
-image/CAN/RAM contracts, parser and build helpers. App alone is not a
-self-contained checkout. The [Boot README](https://github.com/released/RL78_F24_Boot_loader_CAN#readme)
-owns wiring, full Flash geometry, Boot decisions and recovery.
+- Each project contains its own SC output, board sources, image/CAN/RAM contracts, parser and build helpers. No sibling checkout is required to compile App.
+- For a combined installation image, keep the exact repository names under the same parent and remove `-main` after ZIP extraction.
+- The paired [Boot README](https://github.com/released/RL78_F24_Boot_loader_CAN#readme) owns wiring, full Flash geometry, Boot decisions and recovery.
 
 ## App-only IRQ extension
 
@@ -104,10 +104,7 @@ Tool operation is `Discover Target` -> `Enter Boot` -> `Start Device Update`;
 discovery already reporting Boot skips ENTER. The [operation guide](https://released.github.io/slide_simple_renesas_isp_tool/#mcu-can-device)
 covers the 30-second pre-START timeout and re-discovery.
 
-The paired Boot `can_boot_config.h` owns IDs/rate declarations;
-`hal/device/f24_device_config.h` owns timing overrides. For a different bitrate,
-update the matching Boot/App configuration and follow the [250K/500K/1M steps](https://released.github.io/slide_boot_loader_for_RL78/#device-can-bitrate).
-Host Link baud and diagnostic UART baud are independent settings.
+Local `can_boot_config.h` owns IDs/rate declarations and must remain compatible with the paired Boot. `hal/device/f24_device_config.h` owns timing overrides. For a different bitrate, update matching Boot/App configuration and follow the [250K/500K/1M steps](https://released.github.io/slide_boot_loader_for_RL78/#device-can-bitrate). Host Link baud and diagnostic UART baud are independent.
 
 `APP_IMAGE_VERSION_CONTROL` defaults to `0U`. An installed valid App with `1U`
 allows ordinary same/newer App semantic versions. Boot/App releases are
@@ -121,13 +118,11 @@ Use Windows PowerShell 5.1/.NET and CS+/CC-RL, without Python or SRecord.
 From this App directory:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .uild.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-For initial combined images, build Boot first; `build.ps1 -Kind all` from
-Boot builds Transfer, Boot and App. An App-only release does not rebuild Boot.
-MTPJ pre/post-build hooks run the paired `tools/prepare_projects.ps1` and
-`tools/package_images.ps1`.
+- For an initial combined installation, build Boot first and then App. Transfer, Boot and App each build independently; optional `build.ps1` builds the selected project only.
+- An App-only release does not rebuild Boot. MTPJ pre/post-build hooks run local `tools/prepare_projects.ps1` and `tools/package_images.ps1`.
 
 Packaging validates linked S-record/map, metadata and ISR targets, derives
 the aligned image length, patches metadata size and appends CRC32.
@@ -226,11 +221,9 @@ Only the sources registered in this project's CS+ configuration are linked.
 Generated main/vector implementations must not become a second active entry.
 Retain the `custom_func.c` callbacks and the selected startup adapter after code generation.
 
-Boot and App each carry a local contract. Keep their MCU, Flash layout, image format,
-IRQ ABI, handoff and communication settings compatible when installing a pair.
-App releases are edited in `app_image_config.h` and `app_irq_handlers.h` in the App project.
-Rebuild the selected App to regenerate its metadata, vector table, update BIN and timing BINs.
-The App build does not read or rewrite a Boot checkout.
+- Boot and App each carry local contracts. Keep MCU, Flash layout, image format, IRQ ABI, handoff and communication settings compatible when installing a pair.
+- Edit App releases in `app_image_config.h` and `app_irq_handlers.h` in the App project. Rebuild the selected App to regenerate metadata, vectors, update BIN and timing BINs.
+- An App-only build does not require Boot sources and does not rewrite Boot. Optional combined-image packaging may read validated Boot artifacts when available.
 
 ## UART0 local reset
 
