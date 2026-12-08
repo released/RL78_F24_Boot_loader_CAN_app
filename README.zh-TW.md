@@ -91,17 +91,7 @@ log(timer)-V1: 1
 
 以 CS+ 與 CC-RL 開啟此工程的 `.mtpj`，執行 **Build / Rebuild**。既有工程建置 hooks 會自動執行。
 
-<details><summary>選用命令列建置</summary>
-
-可直接使用 CS+／CC-RL 建置，不需要 Python 或 SRecord。以下為使用 Windows PowerShell 5.1／.NET，在此 App 目錄執行的替代入口：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
-
-</details>
-
-- 初次合併安裝先建置 Boot，再建置 App。Transfer、Boot 與 App 各自獨立建置，選用 `build.ps1` 只建置所選工程。
+- 初次合併安裝先建置 Boot，再建置 App。Transfer、Boot 與 App 各自獨立建置。
 - App-only 發布不重建 Boot。MTPJ pre／post-build hooks 執行本地 `tools/prepare_projects.ps1` 與 `tools/package_images.ps1`。
 
 - 封裝驗證 linked S-record／map、metadata 與 ISR targets，推導對齊後的映像長度、寫入 metadata size 並附加 CRC32。
@@ -155,11 +145,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 
 ## 專案配置與獨立建置
 
-此專案包含自己的來源碼、設定 header 與建置工具，不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。可在 CS+ 執行 Rebuild，或使用以下本地 PowerShell 入口：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
+- 此專案包含自己的來源碼、設定 header 與建置工具。
+- 不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。
+- 資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。
+- 在 CS+ 開啟工程，選擇 `DefaultBuild`，再執行 **Build / Rebuild**。既有工程 hooks 會自動執行。
 
 | 位置 | 責任 |
 | --- | --- |

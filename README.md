@@ -116,18 +116,7 @@ CRC and version ordering are not cryptographic authentication.
 
 Open this project's `.mtpj` in CS+ with CC-RL and select **Build / Rebuild**. Existing project build hooks run automatically.
 
-<details><summary>Optional command-line build</summary>
-
-Use Windows PowerShell 5.1/.NET and CS+/CC-RL, without Python or SRecord.
-From this App directory:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
-
-</details>
-
-- For an initial combined installation, build Boot first and then App. Transfer, Boot and App each build independently; optional `build.ps1` builds the selected project only.
+- For an initial combined installation, build Boot first and then App. Transfer, Boot and App each build independently.
 - An App-only release does not rebuild Boot. MTPJ pre/post-build hooks run local `tools/prepare_projects.ps1` and `tools/package_images.ps1`.
 
 Packaging validates linked S-record/map, metadata and ISR targets, derives
@@ -202,14 +191,10 @@ Code Generator or Smart Configurator, then rebuild to validate the image and vec
 
 ## Project layout and standalone build
 
-This project includes its own source files, configuration headers and build tools.
-A sibling Boot, App or Transfer checkout is not required to compile it.
-Keep the project directory name aligned with its `.mtpj` filename; remove a ZIP download suffix when necessary.
-Build with CS+ Rebuild, or run the local PowerShell entry:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
+- This project includes its own source files, configuration headers and build tools.
+- A sibling Boot, App or Transfer checkout is not required to compile it.
+- Keep the project directory name aligned with its `.mtpj` filename; remove a ZIP download suffix when necessary.
+- Open the project in CS+, select `DefaultBuild`, then **Build / Rebuild**. Existing project hooks run automatically.
 
 | Location | Responsibility |
 | --- | --- |
